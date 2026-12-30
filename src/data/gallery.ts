@@ -1,11 +1,22 @@
+export type GalleryCategory =
+  | 'Tarapith Sadhana'
+  | 'Spiritual'
+  | 'Consultation'
+  | 'Events'
+  | 'Promotional';
+
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Astrology' | 'Spiritual' | 'Consultation' | 'Events' | 'Promotional';
+  category: GalleryCategory;
   description: string;
   image: string;
+  mediaType?: 'image' | 'video';
+  videoSrc?: string;
+  duration?: string;
   location?: string;
   aspectRatio?: 'square' | 'portrait' | 'landscape';
+  featured?: boolean;
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -17,7 +28,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description: "Deep Dhyana meditation session performed by Shri Avijit Sharma Ssarrkar in red pitambari robes before the sacred garlanded Shiva Lingam at the sanctuary.",
     image: "/image/Gallery/image1.jpeg",
     location: "Sanctuary Mandir",
-    aspectRatio: "square"
+    aspectRatio: "square",
+    featured: true
   },
   {
     id: "g2",
@@ -53,7 +65,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description: "Shri Avijit Sharma Ssarrkar in traditional saffron pitambari offering prayerful Ahuti into the sacred Mahavidya Yajna fire.",
     image: "/image/Gallery/image5.jpeg",
     location: "Sanctuary Shrine",
-    aspectRatio: "landscape"
+    aspectRatio: "landscape",
+    featured: true
   },
   {
     id: "g6",
@@ -107,7 +120,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description: "Shri Avijit Sharma Ssarrkar being honored and blessed on stage by revered Jagadguru spiritual leaders during a state Vedic convention.",
     image: "/image/Gallery/image11.jpeg",
     location: "Grand Spiritual Conference",
-    aspectRatio: "landscape"
+    aspectRatio: "landscape",
+    featured: true
   },
   {
     id: "g12",
@@ -161,7 +175,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     description: "Shri Avijit Sharma Ssarrkar evaluating birth charts, planetary dashas, and Kundli calculations on laptop at his Serampore consultation desk.",
     image: "/image/Gallery/image18.jpeg",
     location: "Serampore Consultation Office",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    featured: true
   },
   {
     id: "g19",
@@ -400,5 +415,147 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: "/image/Banner/VisitingCard.jpeg",
     location: "Business Card",
     aspectRatio: "landscape"
+  },
+
+  // Tarapith Shakti Peeth Pilgrimage & Mahashmashan Sadhana (14 Photos + 1 Video)
+  {
+    id: "tp-video",
+    title: "Midnight Mahashmashan Tantric Havan Ritual (Video)",
+    category: "Tarapith Sadhana",
+    description: "Authentic live footage of Shri Avijit Sharma Ssarrkar performing intense midnight Nishith Havan, mantra invocation, and sacred Ahuti amidst blazing flames at Tarapith Mahashmashan.",
+    image: "/image/Gallery/Tarapith3.jpeg",
+    mediaType: "video",
+    videoSrc: "/image/Gallery/TarapithVedio.mp4",
+    duration: "0:14",
+    location: "Tarapith Mahashmashan, Birbhum",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-gate",
+    title: "Tarapith Shakti Peeth Welcome Arch Gate",
+    category: "Tarapith Sadhana",
+    description: "Sacred entrance arch adorned with Maa Tara's divine relief welcoming pilgrims to the Siddha Peeth of Tarapith in Birbhum, West Bengal.",
+    image: "/image/Gallery/TarapithGate.jpeg",
+    location: "Tarapith Shakti Peeth Entrance",
+    aspectRatio: "portrait",
+    featured: true
+  },
+  {
+    id: "tp-1",
+    title: "Tarapith Dhyana Yoga & Rudraksha Sadhana",
+    category: "Tarapith Sadhana",
+    description: "Shri Avijit Sharma Ssarrkar immersed in serene Dhyana meditation wearing sacred floral garlands and Rudraksha malas inside the Tarapith Sadhana camp.",
+    image: "/image/Gallery/Tarapith1.jpeg",
+    location: "Tarapith Sadhana Camp",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-2",
+    title: "Consecrated Red Silk Yajna Vedi & Trishuls",
+    category: "Tarapith Sadhana",
+    description: "Sacred Bhoomi Yajna altar draped in auspicious red-gold silk vastra, marigold and hibiscus garlands, flanked by iron Trishuls and consecrated ghee.",
+    image: "/image/Gallery/Tarapith2.jpeg",
+    location: "Tarapith Mahashmashan Altar",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-3",
+    title: "Midnight Nishith Havan & Blazing Agni Invocation",
+    category: "Tarapith Sadhana",
+    description: "Shri Avijit Sharma Ssarrkar clad in red headgear and Rudraksha malas conducting nocturnal Mahashmashan Havan behind roaring sacred flames.",
+    image: "/image/Gallery/Tarapith3.jpeg",
+    location: "Tarapith Mahashmashan",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-4",
+    title: "Anjali Mudra Pranam at Tarapith Sanctuary Camp",
+    category: "Tarapith Sadhana",
+    description: "Humble Anjali Mudra invocation before commencing sacred Tantric and Vedic rituals on the consecrated grounds of Tarapith.",
+    image: "/image/Gallery/Tarapith4.jpeg",
+    location: "Tarapith Sadhana Grounds",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-5",
+    title: "Bhoomi Kunda Turmeric & Kumkum Yantra Sthapana",
+    category: "Tarapith Sadhana",
+    description: "Guruji consecrating a hand-drawn lotus-hexagon Tantric Yantra inside an earth-carved Bhoomi Kunda adorned with iron Trishuls and puja offerings.",
+    image: "/image/Gallery/Tarapith5.jpeg",
+    location: "Tarapith Mahashmashan",
+    aspectRatio: "portrait",
+    featured: true
+  },
+  {
+    id: "tp-6",
+    title: "Sacred Yantra Mandala & Panchapatra Preparation",
+    category: "Tarapith Sadhana",
+    description: "Close-up of the consecrated turmeric and kumkum Yantra grid surrounded by copper Panchapatra, wooden Sruva spoon, Bel leaves, and samagri.",
+    image: "/image/Gallery/Tarapith6.jpeg",
+    location: "Tarapith Bhoomi Kunda",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-7",
+    title: "Towering Midnight Mahashmashan Yajna Flames",
+    category: "Tarapith Sadhana",
+    description: "Sacred Agni flames soaring into the midnight sky as Guruji chants protective Beej Mantras before the Tarapith Havan Kund.",
+    image: "/image/Gallery/Tarapith7.jpeg",
+    location: "Tarapith Mahashmashan",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-8",
+    title: "Secluded Tarapith Sadhana Pandal & Earth Kunds",
+    category: "Tarapith Sadhana",
+    description: "Daylight view of the tranquil Tarapith Sadhana enclosure beneath protective canopies showing consecrated earth-excavated Havan pits.",
+    image: "/image/Gallery/Tarapith8.jpeg",
+    location: "Tarapith Sadhana Enclosure",
+    aspectRatio: "landscape"
+  },
+  {
+    id: "tp-9",
+    title: "Golden Agni Flames Over Silk-Adorned Vedi",
+    category: "Tarapith Sadhana",
+    description: "Luminous golden Yajna flames rising above the garlanded red silk altar during deep nocturnal worship at Tarapith.",
+    image: "/image/Gallery/Tarapith9.jpeg",
+    location: "Tarapith Mahashmashan Altar",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-10",
+    title: "Siddha Mantra Japa Amidst Sacred Havan Smoke",
+    category: "Tarapith Sadhana",
+    description: "Intense concentration during midnight Tarapith Havan as Shri Avijit Sharma Ssarrkar recites Siddha Mantras amidst rising incense and fire.",
+    image: "/image/Gallery/Tarapith10.jpeg",
+    location: "Tarapith Mahashmashan",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-11",
+    title: "Ghee Vessel, Sruva & Sacred Scriptural Offerings",
+    category: "Tarapith Sadhana",
+    description: "Nighttime altar detail featuring pure cow ghee vessel, copper Sruva ladle, sacred Bengali scriptural slate, and glowing Havan flames.",
+    image: "/image/Gallery/Tarapith11.jpeg",
+    location: "Tarapith Yajna Vedi",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-12",
+    title: "Post-Sadhana Contemplation at Tarapith Retreat",
+    category: "Tarapith Sadhana",
+    description: "Quiet evening spiritual reflection by Shri Avijit Sharma Ssarrkar in traditional red dhoti and black shawl following Tarapith temple rituals.",
+    image: "/image/Gallery/Tarapith12.jpeg",
+    location: "Tarapith Pilgrimage Retreat",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "tp-13",
+    title: "Sacred Agni Dev Flames in Nocturnal Silence",
+    category: "Tarapith Sadhana",
+    description: "Pure luminous flames of Agni Dev burning over consecrated samidha wood during the concluding phase of Tarapith midnight Sadhana.",
+    image: "/image/Gallery/Tarapith13.jpeg",
+    location: "Tarapith Mahashmashan",
+    aspectRatio: "portrait"
   }
 ];

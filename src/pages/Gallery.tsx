@@ -1,16 +1,25 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { SEO } from '@/components/ui/SEO';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
+import { TarapithSadhanaSection } from '@/components/gallery/TarapithSadhanaSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CallToActionSection } from '@/components/sections/CallToActionSection';
 
 export const Gallery: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const gridSectionRef = useRef<HTMLElement | null>(null);
+
+  const handleExploreTarapith = () => {
+    setSelectedCategory('Tarapith Sadhana');
+    gridSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
       <SEO
-        title="Sanctuary Gallery & KP Certification | R.A. Divine Astrology"
-        description="View gallery photos, official KP Astrology certifications, Bagalamukhi Havans, and sanctuary consultations by Avijit Sharma Ssarrkar in Serampore."
+        title="Sanctuary Gallery, Tarapith Sadhana & KP Certification | R.A. Divine Astrology"
+        description="View gallery photos, Tarapith Mahashmashan Sadhana & sacred Havan video, official KP Astrology certifications, and sanctuary consultations by Avijit Sharma Ssarrkar."
         canonicalPath="/gallery"
       />
 
@@ -25,23 +34,31 @@ export const Gallery: React.FC = () => {
             Sacred Gallery & Visual Highlights
           </h1>
           <p className="text-base sm:text-lg text-[#FFFDF8]/85 max-w-2xl mx-auto font-display italic">
-            Visual Highlights of Bagalamukhi Havans, Consecrated Yantras, Gemstones, Certificates & Sanctuary Moments
+            Visual Highlights of Tarapith Mahashmashan Sadhana, Bagalamukhi Havans, Consecrated Yantras, Certificates & Sanctuary Moments
           </p>
         </div>
       </section>
 
+      {/* Featured Tarapith Shakti Peeth Sadhana & Sacred Video Spotlight */}
+      <TarapithSadhanaSection onExploreTarapith={handleExploreTarapith} />
+
       {/* Main Gallery Section */}
-      <section className="py-24 bg-[#FFF7E6]">
+      <section
+        id="sacred-archives-grid"
+        ref={gridSectionRef}
+        className="py-24 bg-[#FFF7E6] scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
           <SectionHeader
             badge="Sacred Archives"
             title="Glimpses of Divine Energy & Sanctuary Practice"
-            subtitle="Explore authentic imagery of sacred Pujas, astrological consultations, official certificates, and sanctuary atmosphere."
+            subtitle="Explore authentic imagery and ritual video of Tarapith Sadhana, sacred Pujas, astrological consultations, official certificates, and sanctuary atmosphere."
           />
 
-          <GalleryGrid />
-
+          <GalleryGrid
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
         </div>
       </section>
 

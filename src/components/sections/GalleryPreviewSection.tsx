@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/Button';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
 export const GalleryPreviewSection: React.FC = () => {
-  const displayItems = GALLERY_ITEMS.slice(0, 6);
+  const featuredItems = GALLERY_ITEMS.filter((item) => item.featured);
+  const displayItems = (featuredItems.length >= 6 ? featuredItems : GALLERY_ITEMS).slice(0, 6);
 
   return (
     <section className="py-24 bg-gradient-to-b from-[#FFFDF8] via-[#FFF7E6] to-[#FFFDF8] border-b border-[#F4B942]/30">
@@ -18,7 +19,7 @@ export const GalleryPreviewSection: React.FC = () => {
         <SectionHeader
           badge="Sacred Imagery"
           title="Sacred Gallery Preview"
-          subtitle="Visual Glimpses of Authentic Vedic Rituals, Consecrated Yantras & Sanctuary Atmosphere"
+          subtitle="Visual Glimpses of Authentic Vedic Rituals, Tarapith Sadhana, Consecrated Yantras & Sanctuary Atmosphere"
         />
 
         <motion.div
@@ -68,7 +69,7 @@ export const GalleryPreviewSection: React.FC = () => {
         <div className="mt-14 text-center">
           <Link to="/gallery">
             <Button variant="primary" size="lg" iconRight={<ArrowRight className="w-5 h-5" />}>
-              View Full Gallery
+              View Full Gallery & Sadhana Video
             </Button>
           </Link>
         </div>
